@@ -1,0 +1,18 @@
+info:
+  name: Delete User Forbidden for User
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/user/{{user2Id}}"
+  auth:
+    type: bearer
+    token: "{{user1Token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,24 @@
+info:
+  name: Promote to Audiotr
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/user/{{auditorId}}/role"
+  body:
+    type: json
+    data: |-
+      {
+        "role": "auditor"
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

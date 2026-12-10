@@ -1,0 +1,28 @@
+info:
+  name: Register Auditor
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/register"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "charlie",
+        "password": "passwrd123"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("auditorId", res.getBody().id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

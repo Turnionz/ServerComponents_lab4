@@ -1,0 +1,29 @@
+info:
+  name: Create Category Forbidden for Auditor
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/category"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Audit"
+      }
+  auth:
+    type: bearer
+    token: "{{auditorToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("auditCatId", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

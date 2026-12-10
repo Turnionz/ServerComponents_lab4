@@ -1,0 +1,29 @@
+info:
+  name: Create Personal Category as User 1
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/category"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Stuff"
+      }
+  auth:
+    type: bearer
+    token: "{{user1Token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("personalCatId", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

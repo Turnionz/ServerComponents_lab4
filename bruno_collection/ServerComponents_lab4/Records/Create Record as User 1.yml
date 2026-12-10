@@ -1,0 +1,30 @@
+info:
+  name: Create Record as User 1
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/record"
+  body:
+    type: json
+    data: |-
+      {
+      "category_id": {{personalCatId}}, 
+      "amount": 150.0
+      }
+  auth:
+    type: bearer
+    token: "{{user1Token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setEnvVar("recordId", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
