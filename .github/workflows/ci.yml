@@ -45,6 +45,7 @@ jobs:
 
       - name: Run Pytest Suite with PostgreSQL Service
         env:
+          PYTHONPATH: .
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
           JWT_SECRET_KEY: test-ci-secret-key
         run: |
